@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <section class="hero">
+      <div>
+        <h1>Real-Time Weather Dashboard</h1>
+        <p>Search for any city and view live weather metrics in a dynamic dashboard.</p>
+      </div>
+      <form id="searchForm" class="search-form">
+        <label for="cityInput">Search by city, state, or country</label>
+        <div class="search-row">
+          <input id="cityInput" name="city" type="text" list="cityOptions" placeholder="e.g. London, California, United States" required autocomplete="off" />
+          <button type="submit">Search</button>
+          <button id="locationButton" type="button">Use my location</button>
+        </div>
+        <datalist id="cityOptions"></datalist>
+      </form>
+      <div id="statusMessage" class="status-message" aria-live="polite"></div>
+    </section>
+
+    <section id="weatherCard" class="weather-card hidden">
+      <div class="weather-header">
+        <div>
+          <h2 id="cityName"></h2>
+          <p id="locationInfo"></p>
+        </div>
+        <p id="updatedTime" class="updated-time"></p>
+      </div>
+      <div class="metrics-grid">
+        <article class="metric">
+          <span class="metric-label">Temperature</span>
+          <strong id="temperatureValue">--</strong>
+          <span>°C</span>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Humidity</span>
+          <strong id="humidityValue">--</strong>
+          <span>%</span>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Wind Speed</span>
+          <strong id="windValue">--</strong>
+          <span>m/s</span>
+        </article>
+      </div>
+      <div class="weather-details" id="weatherDetails"></div>
+    </section>
+  </main>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
